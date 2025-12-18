@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MedBridge Translator – Realtime Multilingual Care</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">MB</div>
+          <div class="brand-text">
+            <h1>MedBridge Translator</h1>
+            <p>Realtime communication between patients and care teams</p>
+          </div>
+        </div>
+        <div class="role-toggle">
+          <span class="role-label">Mode:</span>
+          <button class="chip chip-active" data-role="provider">Provider ↔ Patient</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-input">
+          <h2>Source language</h2>
+          <div class="field-row">
+            <label for="sourceLang">Speaking in</label>
+            <select id="sourceLang"></select>
+          </div>
+
+          <div class="mic-card">
+            <div class="mic-status">
+              <button id="toggleMic" class="mic-button">
+                <span class="mic-icon">🎙️</span>
+                <span id="micLabel">Start listening</span>
+              </button>
+              <span id="micState" class="mic-state mic-idle">Idle</span>
+            </div>
+            <div id="liveTranscript" class="live-transcript" aria-live="polite"></div>
+          </div>
+
+          <div class="field-row manual-input">
+            <label for="manualInput">Or type a message</label>
+            <textarea id="manualInput" rows="3" placeholder="E.g. Where is your pain?"></textarea>
+            <button id="sendManual" class="primary-btn small-btn">Translate text</button>
+          </div>
+        </section>
+
+        <section class="panel panel-output">
+          <h2>Target language</h2>
+          <div class="field-row">
+            <label for="targetLang">Translate to</label>
+            <select id="targetLang"></select>
+          </div>
+
+          <div class="translated-card">
+            <div class="translated-header">
+              <span>Translation</span>
+              <div class="translated-controls">
+                <button id="playAudio" class="icon-btn" title="Play translated audio">
+                  ▶
+                </button>
+                <button id="stopAudio" class="icon-btn" title="Stop audio">
+                  ■
+                </button>
+              </div>
+            </div>
+            <div id="translatedText" class="translated-text" aria-live="polite"></div>
+          </div>
+
+          <div class="conversation-log">
+            <div class="log-header">
+              <h3>Encounter transcript</h3>
+              <button id="clearLog" class="text-btn">Clear</button>
+            </div>
+            <div id="logList" class="log-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-left">
+          <span class="dot live"></span>
+          <span id="statusText">Ready. Speech + translation run in the browser.</span>
+        </div>
+        <div class="footer-right">
+          <span class="badge">Prototype</span>
+          <span class="hint">
+            Plug in your own translation API in <code>script.js</code> (see <code>translateText()</code>).
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
